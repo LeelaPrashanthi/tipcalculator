@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ALPHA Tip Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background gradient -->
+  <div class="bg"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <span>🧮</span>
+      <span>αLPHA Tip Calculator</span>
+    </div>
+
+    <!-- Dark mode toggle -->
+    <div class="theme-toggle" role="switch" aria-label="Toggle dark mode">
+      <input type="checkbox" id="themeSwitch" />
+      <label for="themeSwitch" class="toggle" title="Toggle dark mode">
+        <span class="moon">🌙</span>
+        <span class="sun">☀️</span>
+        <span class="ball"></span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="card">
+      <h1><span class="alpha">α</span>LPHA Tip Calculator</h1>
+      <p class="subtitle">Beautiful • Intuitive • Mobile-friendly</p>
+
+      <!-- Bill & currency -->
+      <div class="group two-col">
+        <div class="field">
+          <label for="billAmount">🧾 Bill Amount</label>
+          <div class="input-wrap">
+            <input
+              type="number"
+              id="billAmount"
+              placeholder="Enter bill amount"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              required
+              aria-describedby="billAmountError"
+            />
+          </div>
+          <small id="billAmountError" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="currency">🪙 Currency</label>
+          <select id="currency" aria-label="Currency" required aria-describedby="currencyError">
+            <option value="" disabled selected>Select currency</option>
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+          <small id="currencyError" class="field-error" aria-live="polite"></small>
+        </div>
+      </div>
+
+      <!-- People -->
+      <div class="group">
+        <label for="people">👥 Number of People</label>
+        <div class="input-wrap">
+          <input
+            type="number"
+            id="people"
+            placeholder="Enter number of people"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            required
+            aria-describedby="peopleError"
+          />
+        </div>
+        <small id="peopleError" class="field-error" aria-live="polite"></small>
+      </div>
+
+      <!-- Rating: stars + slider -->
+      <div class="group">
+        <label>⭐ Service Rating</label>
+
+        <!-- Stars (1–10) -->
+        <div id="stars" class="stars" role="radiogroup" aria-label="Service rating (1 to 10)" aria-describedby="ratingError">
+          <!-- 10 explicit star buttons -->
+          <button class="star" aria-label="1" data-value="1" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">1</span>
+          </button>
+          <button class="star" aria-label="2" data-value="2" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">2</span>
+          </button>
+          <button class="star" aria-label="3" data-value="3" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">3</span>
+          </button>
+          <button class="star" aria-label="4" data-value="4" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">4</span>
+          </button>
+          <button class="star" aria-label="5" data-value="5" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">5</span>
+          </button>
+          <button class="star" aria-label="6" data-value="6" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">6</span>
+          </button>
+          <button class="star" aria-label="7" data-value="7" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">7</span>
+          </button>
+          <button class="star" aria-label="8" data-value="8" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">8</span>
+          </button>
+          <button class="star" aria-label="9" data-value="9" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">9</span>
+          </button>
+          <button class="star" aria-label="10" data-value="10" aria-checked="false">
+            <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.25l-7.19-.62L12 2 9.19 8.63 2 9.25l5.46 4.72L5.82 21 12 17.27z"/>
+            </svg><span class="sr-only">10</span>
+          </button>
+        </div>
+
+        <!-- Slider (1–10) with live value + tip percent -->
+        <div class="slider-row">
+          <input type="range" id="serviceRating" min="1" max="10" value="1" />
+          <div class="slider-meta">
+            <span>Rating: <strong id="ratingValue">—</strong>/10</span>
+            <span>Tip: <strong id="tipPercent">—</strong></span>
+          </div>
+        </div>
+
+        <!-- Inline error for rating -->
+        <small id="ratingError" class="field-error" aria-live="polite"></small>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="calcBtn" class="btn primary" type="button">Submit</button>
+        <button id="resetBtn" class="btn ghost" type="button">↻ Reset</button>
+      </div>
+
+      <!-- Results (hidden by default) -->
+      <div id="resultsBox" class="result-box hidden" aria-hidden="true">
+        <div class="result">
+          <span class="label">Tip Amount</span>
+          <span id="tipAmount" class="value">₹0.00</span>
+        </div>
+        <div class="result">
+          <span class="label">Total (Bill + Tip)</span>
+          <span id="totalAmount" class="value">₹0.00</span>
+        </div>
+        <div class="result">
+          <span class="label">Per Person</span>
+          <span id="perPerson" class="value">₹0.00</span>
+        </div>
+      </div>
+
+      <div id="errorMessage" class="error" role="alert" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <small>Tip = Rating × <strong>2%</strong>. Example: rating 5 → 10% tip.</small>
+    </footer>
+    <h3 class="tip-heading">Why Tipping Matters</h3>
+<p class="tip-info">
+  Leaving a tip is a simple way to acknowledge and appreciate great service.<br>
+  It motivates service professionals who work hard behind the scenes every day.<br>
+  Even a small contribution can make a meaningful impact on someone’s day.<br>
+  To learn more facts on providing tips <a href="https://www.bing.com/search?pglt=2083&q=some+facts+about+tips&cvid=b5933b879fba4d259bd60387e61bfb0c&gs_lcrp=EgRlZGdlKgYIABBFGDkyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQDIGCAQQABhAMgYIBRAAGEAyBggGEAAYQDIGCAcQABhAMgYICBAAGEAyCAgJEOkHGPxV0gEINjUwNWowajGoAgCwAgA&FORM=ANNAB1&PC=U531">Click Here</a>
+</p>
+
+  </main>
+
+  <!-- Toast container -->
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Feedback Modal (for 1–2 stars) -->
+  <div id="feedbackModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="modal__dialog">
+      <button class="modal__close" id="feedbackClose" aria-label="Close">✖</button>
+      <h3 id="feedbackTitle">We’re sorry — tell us what went wrong</h3>
+      <p class="modal__subtitle">Your feedback helps us improve.</p>
+      <textarea id="feedbackText" rows="5" placeholder="Share details here..."></textarea>
+      <div class="modal__actions">
+        <button id="feedbackCancel" class="btn ghost">Cancel</button>
+        <button id="feedbackSubmit" class="btn primary">Send Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti layer (for reactions) -->
+  <div id="confettiLayer" class="confetti-layer pointer-none"></div>
+
+  <!-- Simple Confirm Modal -->
+<div id="confirmBox" class="simple-confirm hidden">
+  <div class="simple-confirm-dialog">
+    <h3>Confirm Submission</h3>
+    <p>Are you sure you want to submit?</p>
+
+    <div class="simple-confirm-actions">
+      <button id="confirmCancel" class="btn ghost">Cancel</button>
+      <button id="confirmOk" class="btn primary">Submit</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Celebration Overlay (Blinkit-style full-screen animation) -->
+  <div id="celebrateOverlay" class="celebrate hidden" aria-hidden="true" aria-live="polite">
+    <div class="celebrate__aurora"></div>
+    <div class="celebrate__bokeh"></div>
+    <div class="celebrate__streamers"></div>
+
+    <div class="celebrate__content">
+      <div id="celebrateIcon" class="celebrate__icon">🎉</div>
+      <div id="celebrateText" class="celebrate__text">Thanks for your rating!</div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="app.js" defer></script>
+</body>
+</html>
